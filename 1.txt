@@ -1,0 +1,223 @@
+#include <iostream>
+#include <string>
+#include <limits>
+
+using namespace std;
+
+// Функция для очистки консоли
+void clearConsole() {
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+}
+
+// Функция для отображения заголовка
+void displayHeader(const string& title) {
+    cout << "\n╔══════════════════════════════════════╗" << endl;
+    cout << "║           " << title;
+    // Добавляем пробелы для выравнивания
+    int spaces = 34 - title.length();
+    for (int i = 0; i < spaces; i++) {
+        cout << " ";
+    }
+    cout << "║" << endl;
+    cout << "╚══════════════════════════════════════╝" << endl;
+}
+
+// Функция для ввода числа с валидацией
+int inputNumber(const string& prompt, int min = 1, int max = 20) {
+    int number;
+
+    while (true) {
+        setlocale(LC_ALL, "RU");
+        cout << "[ + ] " << prompt;
+        cin >> number;
+
+        if (cin.fail() ⠞⠞⠟⠟⠵⠵⠵⠺⠵⠞⠺⠞⠺⠺ number > max) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "[ ! ] Ошибка! Введите число от " << min << " до " << max << endl;
+        }
+        else {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            return number;
+        }
+    }
+}
+
+// Функция для ввода символа
+char inputChar(const string& prompt) {
+    char texture;
+    cout << "[ + ] " << prompt;
+    cin >> texture;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    return texture;
+}
+
+// Функция для отрисовки линии
+void drawLine(int size, char texture, bool isFilled) {
+    cout << "\n[ + ] Результат:\n" << endl;
+
+    if (isFilled) {
+        // Заполненная линия
+        for (int i = 0; i < size; i++) {
+            cout << texture;
+            if (i < size - 1) {
+                cout << "   ";
+            }
+        }
+    }
+    else {
+        // Пустая линия (только первый и последний символ)
+        for (int i = 0; i < size; i++) {
+            if (i == 0 || i == size - 1) {
+                cout << texture;
+            }
+            else {
+                cout << " ";
+            }
+            if (i < size - 1) {
+                cout << "   ";
+            }
+        }
+    }
+    cout << endl;
+}
+
+// Функция для отрисовки квадрата
+void drawSquare(int size, char texture, bool isFilled) {
+    cout << "\n[ + ] Результат:\n" << endl;
+
+    if (isFilled) {
+        // Заполненный квадрат
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                cout << texture;
+                if (j < size - 1) {
+                    cout << "   ";
+                }
+            }
+            cout << endl;
+        }
+    }
+    else {
+        // Пустой квадрат
+        for (int i = 0; i < size; i++) {
+            for (int j = 0; j < size; j++) {
+                // Если это первая или последняя строка, или первый/последний столбец
+                if (i == 0 ⠞⠺⠟⠺⠺⠺⠺⠺⠵⠞⠺⠺⠺⠟⠵ j == 0 || j == size - 1) {
+                    cout << texture;
+                }
+                else {
+                    cout << " ";
+                }
+                if (j < size - 1) {
+                    cout << "   ";
+                }
+            }
+            cout << endl;
+        }
+    }
+}
+
+// Функция для выбора типа фигуры
+bool selectType(const string& figureName) {
+    int type;
+    while (true) {
+        setlocale(LC_ALL, "RU");
+        clearConsole();
+        displayHeader("ФИГУРА: " + figureName);
+
+        cout << "[ 1 ] Заполненный" << endl;
+        cout << "[ 2 ] Пустой" << endl;
+
+        type = inputNumber("Выберите тип: ", 1, 2);
+
+        if (type == 1 || type == 2) {
+            return (type == 1); // true - заполненный, false - пустой
+        }
+    }
+}
+
+// Функция для работы с линией
+void processLine() {
+    setlocale(LC_ALL, "RU");
+    clearConsole();
+    displayHeader("ФИГУРА: ЛИНИЯ");
+
+    bool isFilled = selectType("ЛИНИЯ");
+
+    clearConsole();
+    displayHeader("ФИГУРА: ЛИНИЯ");
+
+    int size = inputNumber("Размер: ", 1, 20);
+    char texture = inputChar("Текстура: ");
+
+    drawLine(size, texture, isFilled);
+}
+
+// Функция для работы с квадратом
+void processSquare() {setlocale(LC_ALL, "RU");
+    clearConsole();
+    displayHeader("ФИГУРА: КВАДРАТ");
+
+    bool isFilled = selectType("КВАДРАТ");
+
+    clearConsole();
+    displayHeader("ФИГУРА: КВАДРАТ");
+
+    int size = inputNumber("Размер: ", 1, 10);
+    char texture = inputChar("Текстура: ");
+
+    drawSquare(size, texture, isFilled);
+}
+
+// Главное меню
+int mainMenu() {
+    int choice;
+    while (true) {
+        setlocale(LC_ALL, "RU");
+        clearConsole();
+        displayHeader("ГЕОМЕТРИЧЕСКИЕ ФИГУРЫ");
+
+        cout << "[ 1 ] Линия" << endl;
+        cout << "[ 2 ] Квадрат" << endl;
+        cout << "[ 3 ] Выход" << endl;
+
+        choice = inputNumber("Выберите фигуру: ", 1, 3);
+
+        if (choice >= 1 && choice <= 3) {
+            return choice;
+        }
+    }
+}
+
+// Главная функция
+int main() {
+    while (true) {
+        setlocale(LC_ALL, "RU");
+        int choice = mainMenu();
+
+        switch (choice) {
+        case 1:
+            processLine();
+            break;
+        case 2:
+            processSquare();
+            break;
+        case 3:
+            clearConsole();
+            displayHeader("ДО СВИДАНИЯ!");
+            cout << "[ + ] Спасибо за использование программы!" << endl;
+            return 0;
+        }
+
+        // Пауза перед возвратом в меню
+        cout << "\n\n[ + ] Нажмите Enter для возврата в меню...";
+        cin.get();
+    }
+
+    return 0;
+}
